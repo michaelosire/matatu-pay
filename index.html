@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matatu Fare Payment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Matatu Fare Payment</h1>
+    <form id="payForm" action="process.php" method="POST" novalidate>
+
+      <label for="name">Passenger Name</label>
+      <input type="text" id="name" name="passenger_name">
+      <span class="error" id="nameErr"></span>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="0712345678">
+      <span class="error" id="phoneErr"></span>
+
+      <label for="plate">Matatu Plate Number</label>
+      <input type="text" id="plate" name="plate_no" placeholder="KCA 123A">
+      <span class="error" id="plateErr"></span>
+
+      <label for="route">Route</label>
+      <select id="route" name="route">
+        <option value="">-- Select route --</option>
+        <option value="Nairobi-Thika" data-fare="100">Nairobi - Thika</option>
+        <option value="CBD-Rongai" data-fare="80">CBD - Rongai</option>
+        <option value="CBD-Kikuyu" data-fare="70">CBD - Kikuyu</option>
+        <option value="CBD-Embakasi" data-fare="60">CBD - Embakasi</option>
+      </select>
+      <span class="error" id="routeErr"></span>
+
+      <label>Payment Method</label>
+      <div class="radios">
+        <label><input type="radio" name="payment_method" value="M-Pesa"> M-Pesa</label>
+        <label><input type="radio" name="payment_method" value="Cash"> Cash</label>
+        <label><input type="radio" name="payment_method" value="Card"> Card</label>
+      </div>
+      <span class="error" id="methodErr"></span>
+
+      <div id="mpesaBox" style="display:none;">
+        <label for="mpesa">M-Pesa Code</label>
+        <input type="text" id="mpesa" name="mpesa_code" maxlength="10" placeholder="QWE1R2T3YU">
+        <span class="error" id="mpesaErr"></span>
+      </div>
+
+      <label for="amount">Fare Amount (KES)</label>
+      <input type="number" id="amount" name="amount" min="1">
+      <span class="error" id="amountErr"></span>
+
+      <label for="date">Travel Date</label>
+      <input type="date" id="date" name="travel_date">
+      <span class="error" id="dateErr"></span>
+
+      <label class="check">
+        <input type="checkbox" id="confirm" name="confirm"> I confirm the details are correct
+      </label>
+      <span class="error" id="confirmErr"></span>
+
+      <button type="submit">Submit Payment</button>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

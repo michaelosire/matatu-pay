@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS matatu_pay;
+USE matatu_pay;
+
+CREATE TABLE IF NOT EXISTS payments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  passenger_name VARCHAR(100) NOT NULL,
+  phone VARCHAR(15) NOT NULL,
+  plate_no VARCHAR(10) NOT NULL,
+  route VARCHAR(50) NOT NULL,
+  payment_method VARCHAR(10) NOT NULL,
+  mpesa_code VARCHAR(10) DEFAULT NULL,
+  amount DECIMAL(8,2) NOT NULL,
+  travel_date DATE NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
